@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>My Report History</h2>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description Preview</th>
+                <th>Priority (AI)</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>{{ report.title }}</td>
+                <td class="text-truncate">{{ report.description[:50] }}...</td>
+                <td>
+                    <span class="badge badge-priority-{{ report.ai_priority|lower }}">
+                        {{ report.ai_priority }}
+                    </span>
+                </td>
+                <td><span class="badge badge-{{ report.status|lower }}">{{ report.status }}</span></td>
+                <td>{{ report.date }}</td>
+                <td><a href="{{ url_for('report_detail', report_id=report.id) }}" class="btn-link">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

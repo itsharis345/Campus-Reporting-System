@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>All Campus Reports</h2>
+    <!-- Simple JS Filter (Implementation in Step 3) -->
+    <input type="text" id="searchInput" placeholder="Search reports..." class="search-bar">
+</div>
+
+<div class="table-container">
+    <table id="reportsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Reported By</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>#{{ report.id }}</td>
+                <td>{{ report.reporter_name }}</td>
+                <td>{{ report.title }}</td>
+                <td>{{ report.ai_category }}</td>
+                <td><span class="badge badge-priority-{{ report.ai_priority|lower }}">{{ report.ai_priority }}</span></td>
+                <td><span class="badge badge-{{ report.status|lower }}">{{ report.status }}</span></td>
+                <td><a href="{{ url_for('report_detail', report_id=report.id) }}" class="btn-sm">Manage</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

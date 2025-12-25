@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Admin Dashboard</h2>
+    <p>Overview of campus safety status</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card bg-blue">
+        <h3>Total Reports</h3>
+        <p class="stat-number">{{ stats.total }}</p>
+    </div>
+    <div class="stat-card bg-yellow">
+        <h3>Pending Review</h3>
+        <p class="stat-number">{{ stats.pending }}</p>
+    </div>
+    <div class="stat-card bg-green">
+        <h3>Resolved</h3>
+        <p class="stat-number">{{ stats.resolved }}</p>
+    </div>
+    <div class="stat-card bg-red">
+        <h3>High Priority</h3>
+        <p class="stat-number">{{ stats.high_priority }}</p>
+    </div>
+</div>
+
+<div class="flex-between">
+    <h3>Latest Incoming Reports</h3>
+    <a href="{{ url_for('admin_reports') }}" class="btn btn-primary">View All Reports</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>AI Priority</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>#{{ report.id }}</td>
+                <td>{{ report.title }}</td>
+                <td><span class="badge badge-priority-{{ report.ai_priority|lower }}">{{ report.ai_priority }}</span></td>
+                <td><span class="badge badge-{{ report.status|lower }}">{{ report.status }}</span></td>
+                <td><a href="{{ url_for('report_detail', report_id=report.id) }}" class="btn-sm">Manage</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No pending reports.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

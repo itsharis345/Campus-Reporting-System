@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Welcome, {{ session.get('name') }}</h2>
+    <a href="{{ url_for('report_incident') }}" class="btn btn-danger"><i class="fas fa-plus"></i> Report Incident</a>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>My Reports</h3>
+        <p class="stat-number">{{ stats.total }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Pending</h3>
+        <p class="stat-number">{{ stats.pending }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Resolved</h3>
+        <p class="stat-number">{{ stats.resolved }}</p>
+    </div>
+</div>
+
+<h3 class="section-title">Recent Activity</h3>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category (AI)</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in recent_reports %}
+            <tr>
+                <td>{{ report.title }}</td>
+                <td>{{ report.ai_category }}</td>
+                <td>{{ report.date }}</td>
+                <td><span class="badge badge-{{ report.status|lower }}">{{ report.status }}</span></td>
+                <td><a href="{{ url_for('report_detail', report_id=report.id) }}" class="btn-sm">View</a></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">No reports submitted yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

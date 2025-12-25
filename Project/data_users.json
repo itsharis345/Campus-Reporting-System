@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "name": "Admin User",
+        "email": "admin@uni.edu",
+        "password": "admin",
+        "role": "admin"
+    },
+    {
+        "id": 2,
+        "name": "Student User",
+        "email": "student@uni.edu",
+        "password": "student",
+        "role": "student"
+    }
+]

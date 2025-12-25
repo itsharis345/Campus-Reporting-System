@@ -1,0 +1,30 @@
+[
+    {
+        "id": 3,
+        "user_id": 2,
+        "reporter_name": "Student User",
+        "title": "electric shock",
+        "description": "During a practical lab session in the Electrical Engineering Lab, a sudden short circuit occurred in one of the power supply units. Sparks were visible, and a burning smell spread across the room. Students quickly moved away from the workstation as the instructor immediately turned off the main power switch. No injuries were reported, but the situation posed a significant fire and safety hazard. The lab was evacuated, and the maintenance team was notified to inspect and repair the equipment. The incident was marked as high priority due to its potential danger and the risk of electrical fire.",
+        "image": "",
+        "date": "2025-12-06 19:01",
+        "status": "Resolved",
+        "admin_notes": "",
+        "ai_summary": " Short circuit occurred in Electrical Engineering Lab during practical lab session . Sparks were visible, and a burning smell spread across the room . No injuries were reported, but the situation posed a significant fire and safety hazard . The lab was evacuated, and maintenance team was notified to inspect and repair the equipment .",
+        "ai_category": "Security Threat",
+        "ai_priority": "High"
+    },
+    {
+        "id": 5,
+        "user_id": 2,
+        "reporter_name": "Student User",
+        "title": "elctric shock in library",
+        "description": "there was electric shock",
+        "image": "",
+        "date": "2025-12-11 11:41",
+        "status": "Pending",
+        "admin_notes": "",
+        "ai_summary": "Text too short to summarize.",
+        "ai_category": "Unclassified",
+        "ai_priority": "Medium"
+    }
+]

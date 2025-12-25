@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Ensuring a Safer Campus, Together</h1>
+        <p>Report incidents instantly using our AI-powered classification system. Help us maintain a secure environment for everyone.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Report</a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline">Register Student</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="card">
+        <i class="fas fa-bolt feature-icon"></i>
+        <h3>Fast Reporting</h3>
+        <p>Submit incidents in seconds. AI automatically categorizes and prioritizes your report.</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-user-shield feature-icon"></i>
+        <h3>Admin Review</h3>
+        <p>Our safety team reviews high-priority incidents immediately for quick resolution.</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-check-circle feature-icon"></i>
+        <h3>Real-time Updates</h3>
+        <p>Track the status of your report from submission to resolution.</p>
+    </div>
+</section>
+{% endblock %}

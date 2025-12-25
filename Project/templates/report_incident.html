@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2>Report an Incident</h2>
+        <p>Please provide details below. Our AI will automatically categorize the priority.</p>
+    </div>
+    
+    <!-- UPDATED FORM FOR FILE UPLOAD -->
+    <!-- Notice the enctype="multipart/form-data". This is REQUIRED for files. -->
+    <form action="{{ url_for('report_incident') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Incident Title</label>
+            <input type="text" name="title" required placeholder="e.g., Water leak in Library">
+        </div>
+
+        <div class="form-group">
+            <label>Detailed Description</label>
+            <textarea name="description" rows="5" required placeholder="Describe what happened..."></textarea>
+            <small>AI will analyze this text to assign urgency.</small>
+        </div>
+
+        <!-- CHANGED: Input type is now 'file' instead of 'url' -->
+        <div class="form-group">
+            <label>Attach Evidence (Image)</label>
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

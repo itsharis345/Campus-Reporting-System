@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <a href="javascript:history.back()" class="back-link"><i class="fas fa-arrow-left"></i> Back</a>
+        <h2>Report #{{ report.id }}</h2>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-main">
+            <h3>{{ report.title }}</h3>
+            <p class="meta-info">Reported by <strong>{{ report.reporter_name }}</strong> on {{ report.date }}</p>
+            
+            <div class="description-box">
+                <h4>Description:</h4>
+                <p>{{ report.description }}</p>
+            </div>
+
+            {% if report.image %}
+            <div class="image-box">
+                <img src="{{ report.image }}" alt="Incident Image">
+            </div>
+            {% endif %}
+
+            {% if report.admin_notes %}
+            <div class="admin-notes-display">
+                <h4><i class="fas fa-user-shield"></i> Admin Notes:</h4>
+                <p>{{ report.admin_notes }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="info-group">
+                <label>Status</label>
+                <span class="badge badge-{{ report.status|lower }} large-badge">{{ report.status }}</span>
+            </div>
+            <div class="info-group">
+                <label>AI Category</label>
+                <p>{{ report.ai_category }}</p>
+            </div>
+            <div class="info-group">
+                <label>AI Priority</label>
+                <span class="badge badge-priority-{{ report.ai_priority|lower }}">{{ report.ai_priority }}</span>
+            </div>
+
+            <!-- ADMIN ACTION PANEL -->
+            {% if session.get('role') == 'admin' %}
+            <hr>
+            <div class="admin-actions">
+                <h4>Admin Actions</h4>
+                
+                <!-- 1. AI Summary Section -->
+                <div class="info-group" style="margin-bottom: 20px;">
+                    <label>AI Summary</label>
+                    {% if report.ai_summary %}
+                        <div class="alert alert-info" style="font-size: 0.9rem;">
+                            <i class="fas fa-robot"></i> {{ report.ai_summary }}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No summary yet.</p>
+                        <form action="{{ url_for('summarize_report', report_id=report.id) }}" method="POST">
+                            <button type="submit" class="btn btn-outline w-full">
+                                <i class="fas fa-magic"></i> Generate AI Summary
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+
+                <!-- 2. Status Update -->
+                <form action="{{ url_for('update_report', report_id=report.id) }}" method="POST">
+                    <div class="form-group">
+                        <label>Update Status</label>
+                        <select name="status" class="form-select">
+                            <option value="Pending" {% if report.status == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Reviewing" {% if report.status == 'Reviewing' %}selected{% endif %}>Reviewing</option>
+                            <option value="Resolved" {% if report.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                        </select>
+                    </div>
+                    <!-- Kept Admin Notes as optional, but AI Summary is above -->
+                    <div class="form-group">
+                        <label>Manual Notes (Optional)</label>
+                        <textarea name="admin_notes" rows="2">{{ report.admin_notes }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Save Changes</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
